@@ -22,8 +22,11 @@ PHONE = re.compile(
     r"(?<![\d+.])(?:(?:\+90|0090)[\s.-]?\(?[2-5]\d{2}\)?|0\s?\(?[2-5]\d{2}\)?|\(?5\d{2}\)?(?=[\s.-]))"
     r"[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}(?!\d)"
 )
-EMAIL = re.compile(r"[\w.+-]+@([\w-]+(?:\.[\w-]+)+)")
-IPV4 = re.compile(r"(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])")
+# Başlangıç kısıtı, @ içermeyen uzun kelime dizisinde taramayı karesel olmaktan çıkarır. Dizi ortasında yalnız
+# "." ya da "+" ile başlanabilir: önceki adres alan adının sonunda biterse sonraki adres oradan başlar.
+EMAIL = re.compile(r"(?:(?<![\w.+-])|(?<=[\w-])(?=[.+]))[\w.+-]+@([\w-]+(?:\.[\w-]+)+)")
+# Enzim numarası da dört sayılı ("EC 3.1.3.5", "EC:3.1.3.5"); adres değil
+IPV4 = re.compile(r"(?<![\d.])(?<!EC )(?<!EC:)(?<!EC\xa0)(?:\d{1,3}\.){3}\d{1,3}(?![\d.])")
 IPV6 = re.compile(r"(?<![\w:])[0-9A-Fa-f]{0,4}(?::[0-9A-Fa-f]{0,4}){2,7}(?![\w:])")
 RESERVED_DOMAINS = re.compile(r"(^|\.)(example\.(com|net|org)|test|example|invalid|localhost)$", re.I)
 # 0.0.0.0/8 ana makine adresi olamaz; llama.cpp log zaman damgaları ("0.28.254.199") bu biçimde.

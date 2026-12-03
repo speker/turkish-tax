@@ -19,12 +19,15 @@ Code, raw results and logs behind the article "The Turkish tax: what serving Tur
   grouped by result directory: `results/takip-2026-11-17/kosu/` (run JSONs without the per-request arrays,
   plus `ortam.json`), `results/takip-2026-11-17/kv/` (the server's KV-cache lines) and, for the replication on
   the second machine and the two-GPU points, `results/tekrar-2026-11-17/kosu/`. `takip_ozet.py` and
-  `tekrar_ozet.py` wrote the summaries next to them. `fp8_belge.sh` and `belebele_fp8.sh` measure
+  `tekrar_ozet.py` wrote the summaries next to them; `kosular_tam.py` writes
+  `results/takip-2026-11-17/kosular.csv`, one row per run of the six follow-up sessions. `fp8_belge.sh` and
+  `belebele_fp8.sh` measure
   document-level FP8 quality and Belebele accuracy, `dogal_cevap.py` and `dogal_metin_tpw.py` the
   natural-text checks. In `projects/tr-quant/`, `doc_kld.cpp` computes
   document-level KL divergence (`results/belge-kld/`, CPU backend in `results/belge-kld-cpu/`),
   `iq_seeds.sh` repeats the IQ quants with three calibration seeds, and `belebele_gguf.cpp` scores Belebele
-  on GGUF files (`results/belebele-gguf/`).
+  on GGUF files (`results/belebele-gguf/`); `belebele_passage_bootstrap.py` compares question and passage
+  bootstrap intervals for those differences (`results/belebele-gguf/passage_bootstrap.csv`).
 - `archive/`: earlier runs (v2 had vLLM's default prefix caching on) and the scripts that sequenced them.
 
 Comments and some file names are in Turkish.

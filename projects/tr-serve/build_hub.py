@@ -461,6 +461,34 @@ def belebele() -> None:
     write("belebele.parquet", rows)
 
 
+def belebele_passage() -> None:
+    """GGUF Belebele farkları: soru ve pasaj bootstrap aralıkları (tr-quant belebele_passage_bootstrap.py)."""
+    with (BELEBELE_GGUF / "passage_bootstrap.csv").open(encoding="utf-8") as fh:
+        src = list(csv.DictReader(fh))
+    rows = []
+    for r in src:
+        variant, base = r["comparison"].split(" - ")
+        rows.append(
+            {
+                "model": GGUF_REPOS[r["model"]],
+                "variant": variant,
+                "base": "bf16_gguf" if base == "bf16" else base,
+                "text": r["text"],
+                "questions": 900,
+                "passages": 488,
+                "delta_points": float(r["delta_pp"]),
+                "question_ci95_low": float(r["question_ci_low"]),
+                "question_ci95_high": float(r["question_ci_high"]),
+                "passage_ci95_low": float(r["passage_ci_low"]),
+                "passage_ci95_high": float(r["passage_ci_high"]),
+                "width_ratio": float(r["width_ratio"]),
+                "question_ci_excludes_zero": r["question_ci_excludes_zero"] == "True",
+                "passage_ci_excludes_zero": r["passage_ci_excludes_zero"] == "True",
+            }
+        )
+    write("belebele_passage_bootstrap.parquet", rows)
+
+
 def natural_text() -> None:
     """Vikipedi ve web metninde token/kelime (dogal_metin_tpw.py), FLORES+ değeriyle karşılaştırmalı."""
     with (REPO / "projects/tr-serve/results/dogal_metin_tpw.csv").open(encoding="utf-8") as fh:
@@ -517,5 +545,6 @@ if __name__ == "__main__":
     followup()
     gguf_doc()
     belebele()
+    belebele_passage()
     natural_text()
     natural_stop()
